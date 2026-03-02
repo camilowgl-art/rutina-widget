@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Rutina Diaria</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #111;
+  color: white;
+  padding: 20px;
+}
+
+h2 {
+  margin-bottom: 10px;
+}
+
+.block {
+  background: #1c1c1c;
+  padding: 15px;
+  border-radius: 10px;
+  margin-bottom: 15px;
+}
+
+button {
+  background: #333;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+button.done {
+  background: #2e7d32;
+}
+</style>
+</head>
+
+<body>
+
+<h2>Rutina del Día</h2>
+
+<div class="block">
+  <strong>Mañana (Ejecución)</strong>
+  <p>40–60 min. Una sola tarea concreta. Sin pensar estrategia.</p>
+  <button onclick="toggle(this)">Marcar hecho</button>
+</div>
+
+<div class="block" id="nightBlock">
+  <strong>Noche (Pensar)</strong>
+  <p>20–30 min. Analizar y escribir. No ejecutar.</p>
+  <button onclick="toggle(this)">Marcar hecho</button>
+</div>
+
+<div class="block">
+  <strong>Registro</strong>
+  <p>¿Qué hice? ¿Fue concreto? ¿Qué repito mañana?</p>
+  <button onclick="toggle(this)">Marcar hecho</button>
+</div>
+
+<script>
+function toggle(btn) {
+  btn.classList.toggle("done");
+  btn.textContent = btn.classList.contains("done") ? "Completado" : "Marcar hecho";
+}
+
+const today = new Date().getDay(); 
+// 0 = domingo
+
+if (today === 0 || today === 6) {
+  document.getElementById("nightBlock").style.display = "none";
+}
+</script>
+
+</body>
+</html>
